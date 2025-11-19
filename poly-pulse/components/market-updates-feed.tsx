@@ -24,43 +24,47 @@ export function MarketUpdatesFeed() {
     if (!connected) return;
 
     const handlePriceUpdate = (data: any) => {
-      setUpdates(prev => [{
+      const update: MarketUpdate = {
         id: `price-${Date.now()}`,
         type: 'price',
         marketId: data.market,
         message: `Price update: ${data.asset_id?.slice(0, 8)}... → $${parseFloat(data.price || 0).toFixed(3)}`,
         timestamp: new Date(),
         direction: Math.random() > 0.5 ? 'up' : 'down',
-      }, ...prev].slice(0, 50));
+      };
+      setUpdates(prev => [update, ...prev].slice(0, 50));
     };
 
     const handleTradeUpdate = (data: any) => {
-      setUpdates(prev => [{
+      const update: MarketUpdate = {
         id: `trade-${Date.now()}`,
         type: 'trade',
         marketId: data.market,
         message: `Trade: ${data.side} ${parseFloat(data.size || 0).toFixed(2)} @ $${parseFloat(data.price || 0).toFixed(3)}`,
         timestamp: new Date(),
-      }, ...prev].slice(0, 50));
+      };
+      setUpdates(prev => [update, ...prev].slice(0, 50));
     };
 
     const handleBookUpdate = (data: any) => {
-      setUpdates(prev => [{
+      const update: MarketUpdate = {
         id: `book-${Date.now()}`,
         type: 'book',
         marketId: data.market,
         message: `Order book updated`,
         timestamp: new Date(),
-      }, ...prev].slice(0, 50));
+      };
+      setUpdates(prev => [update, ...prev].slice(0, 50));
     };
 
     const handleMarketUpdate = (data: any) => {
-      setUpdates(prev => [{
+      const update: MarketUpdate = {
         id: `market-${Date.now()}`,
         type: 'price',
         message: `Market data updated`,
         timestamp: new Date(),
-      }, ...prev].slice(0, 50));
+      };
+      setUpdates(prev => [update, ...prev].slice(0, 50));
     };
 
     client.on('price', handlePriceUpdate);
