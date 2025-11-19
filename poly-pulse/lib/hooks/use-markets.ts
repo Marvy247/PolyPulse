@@ -181,10 +181,14 @@ export function useWebSocket() {
  * Hook to detect arbitrage opportunities
  */
 export function useArbitrageDetector(markets: PolymarketMarket[]) {
-  const { addArbitrageOpportunity } = useMarketStore();
+  const { addArbitrageOpportunity, addVolumeSpike, addPriceMovement } = useMarketStore();
   const [opportunities, setOpportunities] = useState<any[]>([]);
+  const [previousMarkets, setPreviousMarkets] = useState<Map<string, PolymarketMarket>>(new Map());
 
   useEffect(() => {
+    if (markets.length === 0) return;
+
+    // Detect arbitrage opportunities
     const detected = markets
       .map(market => MarketAnalyzer.detectArbitrage(market))
       .filter((opp): opp is NonNullable<typeof opp> => opp !== null)
@@ -192,9 +196,47 @@ export function useArbitrageDetector(markets: PolymarketMarket[]) {
 
     setOpportunities(detected);
     
-    // Add to store
+    // Add to store (only new ones)
     detected.forEach(opp => addArbitrageOpportunity(opp));
-  }, [markets, addArbitrageOpportunity]);
+
+    // Detect volume spikes
+    markets.forEach(market => {
+      const volumes = markets
+        .filter(m => m.id !== market.id && m.category === market.category)
+        .map(m => parseFloat(m.volume24hr || m.volume || '0'))
+        .filter(v => v > 0);
+
+      if (volumes.length > 0) {
+        const avgVolume = volumes.reduce((a, b) => a + b, 0) / volumes.length;
+        const spike = MarketAnalyzer.detectVolumeSpike(market, avgVolume, 2.5);
+        
+        if (spike) {
+          addVolumeSpike(spike);
+        }
+      }
+    });
+
+    // Detect price movements (compare with previous state)
+    if (previousMarkets.size > 0) {
+      markets.forEach(market => {
+        const prevMarket = previousMarkets.get(market.id);
+        
+        if (prevMarket && prevMarket.outcomePrices?.[0]) {
+          const prevPrice = parseFloat(prevMarket.outcomePrices[0]);
+          const movement = MarketAnalyzer.detectPriceMovement(market, prevPrice, 0.05);
+          
+          if (movement) {
+            addPriceMovement(movement);
+          }
+        }
+      });
+    }
+
+    // Update previous markets
+    const marketMap = new Map<string, PolymarketMarket>();
+    markets.forEach(m => marketMap.set(m.id, m));
+    setPreviousMarkets(marketMap);
+  }, [markets, addArbitrageOpportunity, addVolumeSpike, addPriceMovement, previousMarkets]);
 
   return opportunities;
 }

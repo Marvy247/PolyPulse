@@ -1,14 +1,27 @@
 'use client';
 
-import { useMarkets } from '@/lib/hooks/use-markets';
+import { useEffect } from 'react';
+import { useMarkets, useArbitrageDetector } from '@/lib/hooks/use-markets';
+import { useMarketStore } from '@/lib/stores/market-store';
 import { Activity, TrendingUp, AlertCircle, Zap } from 'lucide-react';
+import { ArbitrageOpportunities } from '@/components/arbitrage-opportunities';
+import { MarketAlerts } from '@/components/market-alerts';
+import { RealTimeIndicator } from '@/components/real-time-indicator';
 
 export default function Home() {
   const { data: markets, isLoading, error } = useMarkets({ 
-    limit: 50,
+    limit: 100,
     autoRefresh: true,
     refreshInterval: 30000 
   });
+
+  const arbitrageOpportunities = useMarketStore(state => state.arbitrageOpportunities);
+  const volumeSpikes = useMarketStore(state => state.volumeSpikes);
+  const priceMovements = useMarketStore(state => state.priceMovements);
+  const lastUpdated = useMarketStore(state => state.lastUpdated);
+
+  // Detect arbitrage opportunities
+  useArbitrageDetector(markets || []);
 
   if (isLoading) {
     return (
@@ -34,6 +47,7 @@ export default function Home() {
 
   const totalVolume = markets?.reduce((sum, m) => sum + parseFloat(m.volume || '0'), 0) || 0;
   const activeMarkets = markets?.filter(m => m.active && !m.closed).length || 0;
+  const totalOpportunities = arbitrageOpportunities.length + volumeSpikes.length + priceMovements.length;
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -45,8 +59,11 @@ export default function Home() {
               <Zap className="h-8 w-8 text-blue-600" />
               <h1 className="text-2xl font-bold text-gray-900">PolyPulse</h1>
             </div>
-            <div className="text-sm text-gray-500">
-              Real-Time Polymarket Intelligence
+            <div className="flex items-center gap-3">
+              <span className="text-sm text-gray-500">
+                Real-Time Polymarket Intelligence
+              </span>
+              <RealTimeIndicator lastUpdated={lastUpdated} refreshInterval={30000} />
             </div>
           </div>
         </div>
@@ -81,11 +98,20 @@ export default function Home() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-gray-600">Opportunities</p>
-                <p className="text-3xl font-bold text-gray-900 mt-1">0</p>
+                <p className="text-3xl font-bold text-gray-900 mt-1">{totalOpportunities}</p>
+                <p className="text-xs text-gray-500 mt-1">
+                  {arbitrageOpportunities.length} arbitrage, {volumeSpikes.length + priceMovements.length} alerts
+                </p>
               </div>
               <AlertCircle className="h-12 w-12 text-orange-600" />
             </div>
           </div>
+        </div>
+
+        {/* Opportunities Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          <ArbitrageOpportunities />
+          <MarketAlerts />
         </div>
 
         {/* Markets List */}
