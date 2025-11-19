@@ -182,9 +182,9 @@ describe('MarketAnalyzer', () => {
         outcomePrices: ['0.58', '0.42'],
       });
 
-      const result = MarketAnalyzer.detectPriceMovement(market, 0.50, 0.10);
+      const result = MarketAnalyzer.detectPriceMovement(market, 0.50, 0.20);
 
-      expect(result).toBeNull(); // 16% change, below 10% threshold
+      expect(result).toBeNull(); // 16% change, below 20% threshold
     });
   });
 
@@ -227,9 +227,9 @@ describe('MarketAnalyzer', () => {
   describe('rankMarkets', () => {
     it('should rank markets by volume', () => {
       const markets = [
-        createMockMarket({ id: 'low', volume: '10000' }),
-        createMockMarket({ id: 'high', volume: '100000' }),
-        createMockMarket({ id: 'medium', volume: '50000' }),
+        createMockMarket({ id: 'low', volume: '10000', volume24hr: '5000' }),
+        createMockMarket({ id: 'high', volume: '100000', volume24hr: '50000' }),
+        createMockMarket({ id: 'medium', volume: '50000', volume24hr: '25000' }),
       ];
 
       const ranked = MarketAnalyzer.rankMarkets(markets, 'volume');
