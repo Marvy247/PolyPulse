@@ -45,17 +45,17 @@ export function ArbitrageOpportunities() {
         {opportunities.slice(0, 10).map((opp) => (
           <div
             key={opp.marketId}
-            className="border rounded-lg p-4 hover:bg-gray-50 transition-colors"
+            className="border dark:border-gray-700 rounded-lg p-4 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
           >
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">
-                <h3 className="font-medium text-sm mb-2">
+                <h3 className="font-medium text-sm mb-2 dark:text-white">
                   {opp.market.question}
                 </h3>
-                <p className="text-xs text-gray-600 mb-2">
+                <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
                   {opp.details}
                 </p>
-                <div className="flex items-center gap-2 text-xs text-gray-500">
+                <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
                   <Badge variant="outline" className="text-xs">
                     {opp.type.replace(/_/g, ' ').toUpperCase()}
                   </Badge>
@@ -65,15 +65,15 @@ export function ArbitrageOpportunities() {
                 </div>
               </div>
               <div className="text-right">
-                <div className="text-2xl font-bold text-green-600">
+                <div className="text-2xl font-bold text-green-600 dark:text-green-400">
                   +{opp.expectedProfit.toFixed(2)}%
                 </div>
-                <p className="text-xs text-gray-500">Expected Profit</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Expected Profit</p>
                 <a
                   href={`https://polymarket.com/event/${opp.market.marketSlug || opp.marketId}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1 text-xs text-blue-600 hover:underline"
+                  className="mt-2 inline-flex items-center gap-1 text-xs text-blue-600 dark:text-blue-400 hover:underline"
                 >
                   View Market <ExternalLink className="h-3 w-3" />
                 </a>

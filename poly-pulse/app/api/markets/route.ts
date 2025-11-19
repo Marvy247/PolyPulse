@@ -26,6 +26,12 @@ export async function GET(request: Request) {
     });
 
     console.log('Markets fetched successfully:', response.data?.length || 0);
+    
+    // Log sample market to debug data structure
+    if (response.data && response.data.length > 0) {
+      console.log('Sample market data:', JSON.stringify(response.data[0], null, 2));
+    }
+    
     return NextResponse.json(response.data);
   } catch (error: any) {
     console.error('Error fetching markets:', {

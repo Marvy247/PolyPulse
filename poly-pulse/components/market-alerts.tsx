@@ -64,31 +64,31 @@ export function MarketAlerts() {
         {allAlerts.slice(0, 10).map((alert, idx) => (
           <div
             key={`${alert.marketId}-${alert.detectedAt}-${idx}`}
-            className="flex items-start gap-3 p-3 rounded-lg border hover:bg-gray-50 transition-colors"
+            className="flex items-start gap-3 p-3 rounded-lg border dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
           >
             <div className="mt-0.5">
               {alert.type === 'volume_spike' && (
-                <Activity className="h-5 w-5 text-blue-600" />
+                <Activity className="h-5 w-5 text-blue-600 dark:text-blue-400" />
               )}
               {alert.type === 'price_movement' && alert.direction === 'up' && (
-                <TrendingUp className="h-5 w-5 text-green-600" />
+                <TrendingUp className="h-5 w-5 text-green-600 dark:text-green-400" />
               )}
               {alert.type === 'price_movement' && alert.direction === 'down' && (
-                <TrendingDown className="h-5 w-5 text-red-600" />
+                <TrendingDown className="h-5 w-5 text-red-600 dark:text-red-400" />
               )}
             </div>
             <div className="flex-1">
-              <p className="text-sm font-medium mb-1">
+              <p className="text-sm font-medium mb-1 dark:text-white">
                 {alert.market.question}
               </p>
-              <p className="text-xs text-gray-600 mb-2">
+              <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
                 {alert.message}
               </p>
               <div className="flex items-center gap-2">
                 <Badge variant="outline" className="text-xs">
                   {alert.type === 'volume_spike' ? 'Volume' : 'Price'}
                 </Badge>
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-gray-500 dark:text-gray-400">
                   {formatDistanceToNow(alert.detectedAt, { addSuffix: true })}
                 </span>
               </div>
