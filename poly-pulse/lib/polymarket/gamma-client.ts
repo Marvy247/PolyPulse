@@ -32,16 +32,12 @@ export class GammaClient {
     active?: boolean;
   }): Promise<PolymarketMarket[]> {
     try {
-      const response = await this.client.get<PolymarketMarket[]>(API_ENDPOINTS.MARKETS, {
+      // Use Next.js API route to avoid CORS issues
+      const response = await axios.get<PolymarketMarket[]>('/api/markets', {
         params: {
           limit: params?.limit || 100,
           offset: params?.offset || 0,
-          closed: params?.closed ?? false,
-          archived: params?.archived ?? false,
-          order: params?.order || 'volume',
-          ascending: params?.ascending ?? false,
           active: params?.active ?? true,
-          ...params,
         },
       });
       return response.data;
@@ -56,9 +52,8 @@ export class GammaClient {
    */
   async getMarketById(id: string): Promise<PolymarketMarket | null> {
     try {
-      const response = await this.client.get<PolymarketMarket>(
-        API_ENDPOINTS.MARKET_BY_ID(id)
-      );
+      // Use Next.js API route to avoid CORS issues
+      const response = await axios.get<PolymarketMarket>(`/api/markets/${id}`);
       return response.data;
     } catch (error) {
       console.error(`Error fetching market ${id}:`, error);

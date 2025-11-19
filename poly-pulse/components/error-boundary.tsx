@@ -13,25 +13,26 @@ interface Props {
 interface State {
   hasError: boolean;
   error: Error | null;
+  errorInfo: any;
 }
 
 export class ErrorBoundary extends Component<Props, State> {
   constructor(props: Props) {
     super(props);
-    this.state = { hasError: false, error: null };
+    this.state = { hasError: false, error: null, errorInfo: null };
   }
 
-  static getDerivedStateFromError(error: Error): State {
+  static getDerivedStateFromError(error: Error): Partial<State> {
     return { hasError: true, error };
   }
 
   componentDidCatch(error: Error, errorInfo: any) {
     console.error('ErrorBoundary caught error:', error, errorInfo);
+    this.setState({ errorInfo });
   }
 
   handleReset = () => {
-    this.setState({ hasError: false, error: null });
-    window.location.reload();
+    this.setState({ hasError: false, error: null, errorInfo: null });
   };
 
   render() {
@@ -61,12 +62,19 @@ export class ErrorBoundary extends Component<Props, State> {
                 </div>
               )}
               <Button 
-                onClick={this.handleReset} 
+                onClick={() => window.location.reload()} 
                 className="w-full"
                 variant="default"
               >
                 <RefreshCcw className="h-4 w-4 mr-2" />
                 Reload Application
+              </Button>
+              <Button 
+                onClick={this.handleReset} 
+                className="w-full"
+                variant="outline"
+              >
+                Try Again
               </Button>
             </CardContent>
           </Card>

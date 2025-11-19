@@ -201,7 +201,17 @@ Run tests with: `npm run test:run`
 - [ ] Public API for third-party integrations
 - [ ] Performance monitoring and optimization
 
-## 🏆 For Polygon Builder Grant
+## 🏆 For Polymarket Builder Grant
+
+### What is PolyPulse?
+
+PolyPulse is a **real-time market intelligence platform built FOR Polymarket traders**. It's not a competing prediction market - it's an analytics and monitoring tool that makes trading on Polymarket more efficient and profitable.
+
+**Think of it as:**
+- Dune Analytics for Ethereum
+- DEXTools for Uniswap  
+- TradingView for traditional markets
+- **PolyPulse for Polymarket**
 
 ### Problem Solved
 PolyPulse addresses critical gaps in the Polymarket ecosystem:
@@ -211,13 +221,19 @@ PolyPulse addresses critical gaps in the Polymarket ecosystem:
 3. **Delayed Reactions**: Traders miss volume spikes and price movements without real-time monitoring
 4. **Information Overload**: Difficult to filter 100+ markets for actionable insights
 
-### Technical Implementation Highlights
+### How It Works
+
+**Built 100% on Polymarket APIs:**
+- Fetches all market data from Polymarket's Gamma API
+- Monitors order books via Polymarket's CLOB API  
+- Receives real-time updates through Polymarket's WebSocket feed
+- Does NOT compete with Polymarket - enhances the trading experience
 
 **Architecture**:
 - Modern Next.js 16 (App Router) + React 19 with TypeScript
-- Real-time data pipeline: Gamma API → Zustand Store → React Query → UI
-- WebSocket integration for live market updates
-- Comprehensive analytics engine with statistical algorithms
+- Real-time data pipeline: Polymarket APIs → Zustand Store → React Query → UI
+- WebSocket integration for live Polymarket market updates
+- Comprehensive analytics engine analyzing 100+ Polymarket markets
 - Production-grade error handling and loading states
 
 **Key Algorithms**:
@@ -232,11 +248,20 @@ PolyPulse addresses critical gaps in the Polymarket ecosystem:
 - Error boundaries preventing cascade failures
 - Optimized re-renders with proper memoization
 
-### Differentiators
+### Ecosystem Value for Polymarket
+
+**Why This Helps Polymarket:**
+1. 📈 **Increases Trading Activity**: Traders find more opportunities → more volume
+2. 🎯 **Improves Market Efficiency**: Arbitrage detection helps price discovery
+3. 👥 **Attracts Power Users**: Professional traders need tools like this
+4. 🔧 **Reference Implementation**: Shows how to build on Polymarket APIs
+5. 🌟 **Professional Image**: High-quality tools attract serious capital
+
+**Technical Differentiators:**
 ✨ **Technical Excellence**: Real-time WebSocket processing, advanced analytics engine
 📊 **Actionable Intelligence**: Not just data display - actual opportunity detection
 🎯 **Production Ready**: Comprehensive testing, error handling, professional UI
-🚀 **Scalable Design**: Handles 100+ markets with 30s refresh, WebSocket for real-time
+🚀 **Scalable Design**: Handles 100+ Polymarket markets simultaneously
 🧪 **Well Tested**: 25 automated tests ensuring reliability
 
 ### Current Capabilities (MVP)

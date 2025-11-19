@@ -6,7 +6,6 @@ import { useMarketStore } from '@/lib/stores/market-store';
 import { Activity, TrendingUp, AlertCircle, Zap } from 'lucide-react';
 import { ArbitrageOpportunities } from '@/components/arbitrage-opportunities';
 import { MarketAlerts } from '@/components/market-alerts';
-import { RealTimeIndicator } from '@/components/real-time-indicator';
 import { WebSocketStatus } from '@/components/websocket-status';
 import { MarketUpdatesFeed } from '@/components/market-updates-feed';
 import { DashboardSkeleton } from '@/components/loading-skeleton';
@@ -21,24 +20,9 @@ export default function Home() {
   const arbitrageOpportunities = useMarketStore(state => state.arbitrageOpportunities);
   const volumeSpikes = useMarketStore(state => state.volumeSpikes);
   const priceMovements = useMarketStore(state => state.priceMovements);
-  const lastUpdated = useMarketStore(state => state.lastUpdated);
 
   // Detect arbitrage opportunities
   useArbitrageDetector(markets || []);
-
-  // WebSocket for real-time updates
-  const { connected, subscribeToMarkets } = useMarketStore(state => ({
-    connected: false,
-    subscribeToMarkets: () => {},
-  }));
-
-  // Subscribe to top markets when data loads
-  useEffect(() => {
-    if (markets && markets.length > 0) {
-      const topMarkets = markets.slice(0, 10).map(m => m.id);
-      // WebSocket subscription would go here when implemented
-    }
-  }, [markets]);
 
   if (isLoading) {
     return <DashboardSkeleton />;
@@ -87,7 +71,6 @@ export default function Home() {
               <span className="text-sm text-gray-500">
                 Real-Time Polymarket Intelligence
               </span>
-              <RealTimeIndicator lastUpdated={lastUpdated} refreshInterval={30000} />
               <WebSocketStatus />
             </div>
           </div>
@@ -134,10 +117,9 @@ export default function Home() {
         </div>
 
         {/* Opportunities Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
           <ArbitrageOpportunities />
           <MarketAlerts />
-          <MarketUpdatesFeed />
         </div>
 
         {/* Markets List */}

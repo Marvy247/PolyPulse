@@ -14,6 +14,12 @@ export function RealTimeIndicator({ lastUpdated, refreshInterval = 30000 }: Real
   const [secondsAgo, setSecondsAgo] = useState(0);
 
   useEffect(() => {
+    // Skip if no valid lastUpdated time
+    if (!lastUpdated || lastUpdated === 0) {
+      setSecondsAgo(0);
+      return;
+    }
+
     const updateSeconds = () => {
       const seconds = Math.floor((Date.now() - lastUpdated) / 1000);
       setSecondsAgo(seconds);
@@ -24,6 +30,16 @@ export function RealTimeIndicator({ lastUpdated, refreshInterval = 30000 }: Real
 
     return () => clearInterval(interval);
   }, [lastUpdated]);
+
+  // Don't show status if no data yet
+  if (!lastUpdated || lastUpdated === 0) {
+    return (
+      <Badge variant="outline" className="flex items-center gap-2">
+        <Activity className="h-3 w-3" />
+        Waiting...
+      </Badge>
+    );
+  }
 
   const getStatus = () => {
     if (secondsAgo < 5) return { text: 'Live', color: 'bg-green-500', pulse: true };

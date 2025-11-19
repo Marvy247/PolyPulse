@@ -139,19 +139,25 @@ export function useWebSocket() {
   const queryClient = useQueryClient();
 
   useEffect(() => {
+    // Skip WebSocket in SSR or if not in browser
+    if (typeof window === 'undefined') return;
+
     const connect = async () => {
       try {
         await wsClient.connect();
         setConnected(true);
       } catch (error) {
-        console.error('WebSocket connection failed:', error);
+        // WebSocket connection is optional, fail silently
+        console.warn('WebSocket connection unavailable:', error instanceof Error ? error.message : 'Unknown error');
         setConnected(false);
       }
     };
 
-    connect();
+    // Delay connection attempt to avoid blocking initial render
+    const timer = setTimeout(connect, 1000);
 
     return () => {
+      clearTimeout(timer);
       wsClient.disconnect();
       setConnected(false);
     };
@@ -236,7 +242,7 @@ export function useArbitrageDetector(markets: PolymarketMarket[]) {
     const marketMap = new Map<string, PolymarketMarket>();
     markets.forEach(m => marketMap.set(m.id, m));
     setPreviousMarkets(marketMap);
-  }, [markets, addArbitrageOpportunity, addVolumeSpike, addPriceMovement, previousMarkets]);
+  }, [markets, addArbitrageOpportunity, addVolumeSpike, addPriceMovement]);
 
   return opportunities;
 }
