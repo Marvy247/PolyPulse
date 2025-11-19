@@ -7,6 +7,9 @@ import { Activity, TrendingUp, AlertCircle, Zap } from 'lucide-react';
 import { ArbitrageOpportunities } from '@/components/arbitrage-opportunities';
 import { MarketAlerts } from '@/components/market-alerts';
 import { RealTimeIndicator } from '@/components/real-time-indicator';
+import { WebSocketStatus } from '@/components/websocket-status';
+import { MarketUpdatesFeed } from '@/components/market-updates-feed';
+import { DashboardSkeleton } from '@/components/loading-skeleton';
 
 export default function Home() {
   const { data: markets, isLoading, error } = useMarkets({ 
@@ -23,23 +26,44 @@ export default function Home() {
   // Detect arbitrage opportunities
   useArbitrageDetector(markets || []);
 
+  // WebSocket for real-time updates
+  const { connected, subscribeToMarkets } = useMarketStore(state => ({
+    connected: false,
+    subscribeToMarkets: () => {},
+  }));
+
+  // Subscribe to top markets when data loads
+  useEffect(() => {
+    if (markets && markets.length > 0) {
+      const topMarkets = markets.slice(0, 10).map(m => m.id);
+      // WebSocket subscription would go here when implemented
+    }
+  }, [markets]);
+
   if (isLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading markets...</p>
-        </div>
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   if (error) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="text-center text-red-600">
-          <AlertCircle className="h-12 w-12 mx-auto mb-4" />
-          <p>Error loading markets: {String(error)}</p>
+      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+        <div className="text-center max-w-md">
+          <AlertCircle className="h-16 w-16 text-red-600 mx-auto mb-4" />
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Failed to Load Markets</h2>
+          <p className="text-gray-600 mb-4">
+            Unable to fetch market data from Polymarket. Please check your connection and try again.
+          </p>
+          <div className="bg-red-50 border border-red-200 rounded p-3 mb-4">
+            <p className="text-sm text-red-800 font-mono break-all">
+              {String(error)}
+            </p>
+          </div>
+          <button
+            onClick={() => window.location.reload()}
+            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+          >
+            Retry
+          </button>
         </div>
       </div>
     );
@@ -64,6 +88,7 @@ export default function Home() {
                 Real-Time Polymarket Intelligence
               </span>
               <RealTimeIndicator lastUpdated={lastUpdated} refreshInterval={30000} />
+              <WebSocketStatus />
             </div>
           </div>
         </div>
@@ -109,9 +134,10 @@ export default function Home() {
         </div>
 
         {/* Opportunities Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
           <ArbitrageOpportunities />
           <MarketAlerts />
+          <MarketUpdatesFeed />
         </div>
 
         {/* Markets List */}
