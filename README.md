@@ -180,9 +180,145 @@ poly-pulse/
 
 ---
 
+## Architecture Diagrams
+
+### System Architecture
+
+```mermaid
+graph TB
+    subgraph "Client Layer"
+        UI[React UI Components]
+        State[Zustand State]
+        Cache[React Query Cache]
+    end
+
+    subgraph "Application Layer"
+        Dashboard[Dashboard Page]
+        Landing[Landing Page]
+        Analytics[Analytics Engine]
+    end
+
+    subgraph "API Layer"
+        APIRoute[Next.js API Routes]
+        GammaClient[Gamma API Client]
+    end
+
+    subgraph "External Services"
+        PolymarketAPI[Polymarket Gamma API]
+    end
+
+    UI --> State
+    UI --> Cache
+    Dashboard --> Analytics
+    Dashboard --> APIRoute
+    APIRoute --> GammaClient
+    GammaClient --> PolymarketAPI
+    Analytics --> State
+    State --> UI
+```
+
+### Data Flow Sequence
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Dashboard
+    participant ReactQuery
+    participant APIRoute
+    participant PolymarketAPI
+    participant Analytics
+    participant Store
+
+    User->>Dashboard: Load Dashboard
+    Dashboard->>ReactQuery: Request Markets
+    ReactQuery->>APIRoute: GET /api/markets
+    APIRoute->>PolymarketAPI: Fetch Markets
+    PolymarketAPI-->>APIRoute: Market Data
+    APIRoute->>APIRoute: Extract Categories
+    APIRoute->>APIRoute: Parse JSON Strings
+    APIRoute-->>ReactQuery: Transformed Data
+    ReactQuery-->>Dashboard: Market List
+    Dashboard->>Analytics: Analyze Markets
+    Analytics->>Analytics: Detect Volume Spikes
+    Analytics->>Analytics: Track Price Movements
+    Analytics->>Store: Store Opportunities
+    Store-->>Dashboard: Update UI
+    Dashboard-->>User: Display Results
+```
+
+### Analytics Pipeline
+
+```mermaid
+flowchart TD
+    Start([Market Data]) --> Parse[Parse JSON & Extract Categories]
+    Parse --> Validate{Valid Data?}
+    Validate -->|No| Error[Skip Market]
+    Validate -->|Yes| Volume[Volume Analysis]
+    
+    Volume --> CheckVol{Volume > 2.5x Avg?}
+    CheckVol -->|Yes| StoreVol[Store Volume Spike]
+    CheckVol -->|No| Price[Price Analysis]
+    
+    StoreVol --> Price
+    Price --> HasPrev{Has Previous Price?}
+    HasPrev -->|No| Wait[Wait for Next Cycle]
+    HasPrev -->|Yes| CheckPrice{Change > 1%?}
+    
+    CheckPrice -->|Yes| StorePrice[Store Price Movement]
+    CheckPrice -->|No| Dedup[Deduplication Check]
+    
+    StorePrice --> Dedup
+    Dedup --> UI[Update UI]
+    Wait --> End([Complete])
+    UI --> End
+    Error --> End
+```
+
+### Component Hierarchy
+
+```mermaid
+graph LR
+    subgraph "Pages"
+        Landing[Landing Page]
+        Dashboard[Dashboard Page]
+    end
+
+    subgraph "Layout"
+        Header[Header with Logo]
+        ThemeToggle[Theme Toggle]
+    end
+
+    subgraph "Dashboard Views"
+        Overview[Overview Tab]
+        AnalyticsTab[Analytics Panel]
+        VolumeTab[Volume Analysis]
+        PriceTab[Price Tracker]
+        ArbitrageTab[Arbitrage Monitor]
+    end
+
+    subgraph "Components"
+        Logo[PolyPulse Logo]
+        Cards[Analytics Cards]
+        Charts[Visual Indicators]
+    end
+
+    Landing --> Header
+    Dashboard --> Header
+    Dashboard --> Overview
+    Dashboard --> AnalyticsTab
+    Dashboard --> VolumeTab
+    Dashboard --> PriceTab
+    Dashboard --> ArbitrageTab
+    AnalyticsTab --> Cards
+    VolumeTab --> Charts
+    PriceTab --> Charts
+```
+
+---
+
 ## How It Works
 
-### Data Flow
+### Data Flow Summary
 1. **API Route** (`/api/markets`) fetches data from Polymarket Gamma API
 2. **Category Extraction** analyzes event titles to categorize markets
 3. **React Query** caches data with 30-second refresh
@@ -344,5 +480,3 @@ PolyPulse demonstrates:
 - ✅ Focus on features that actually work (volume/price vs rare arbitrage)
 
 **Built with precision for the Polymarket ecosystem**
-
-*Last Updated: November 2024*

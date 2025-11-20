@@ -13,6 +13,7 @@ export function VolumeAnalysis() {
   const markets = useMemo(() => Array.from(marketMap.values()), [marketMap]);
 
   // Calculate volume insights
+  
   const totalMarkets = markets.length;
   const highVolumeMarkets = markets.filter(m => parseFloat(m.volume24hr || '0') > 100000).length;
   const avgVolume = markets.reduce((sum, m) => sum + parseFloat(m.volume24hr || m.volume || '0'), 0) / totalMarkets;
