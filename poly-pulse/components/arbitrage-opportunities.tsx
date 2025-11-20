@@ -42,9 +42,9 @@ export function ArbitrageOpportunities() {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        {opportunities.slice(0, 10).map((opp) => (
+        {opportunities.slice(0, 10).map((opp, index) => (
           <div
-            key={opp.marketId}
+            key={`${opp.marketId}-${opp.detectedAt}-${index}`}
             className="border dark:border-gray-700 rounded-lg p-4 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
           >
             <div className="flex items-start justify-between gap-4">

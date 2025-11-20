@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ArbitrageIQ - Intelligent Polymarket Analytics",
-  description: "Advanced analytics and arbitrage detection for Polymarket. Monitor markets, detect opportunities, and track price movements in real-time with intelligent insights.",
+  title: "PolyPulse - Professional Trading Dashboard for Polymarket",
+  description: "Advanced market intelligence platform with real-time analytics, volume tracking, and price monitoring. Professional dashboard for Polymarket traders across 100+ markets.",
 };
 
 export default function RootLayout({

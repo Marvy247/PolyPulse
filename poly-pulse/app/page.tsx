@@ -3,6 +3,7 @@
 import { Zap, TrendingUp, Activity, Eye, Bell, BarChart3, ArrowRight, CheckCircle, Github, Play, Star, Quote } from 'lucide-react';
 import Link from 'next/link';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { PolyPulseLogoHex } from '@/components/polypulse-logo-alt';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
@@ -31,10 +32,10 @@ export default function LandingPage() {
       <nav className="fixed top-0 w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            <div className="flex items-center gap-2">
-              <Zap className="h-8 w-8 text-blue-600 dark:text-blue-400" />
+            <div className="flex items-center gap-3">
+              <PolyPulseLogoHex size={32} animated={true} />
               <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent">
-                ArbitrageIQ
+                PolyPulse
               </span>
             </div>
             <div className="flex items-center gap-4">
@@ -62,18 +63,18 @@ export default function LandingPage() {
           <div className="text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 dark:bg-blue-900/30 rounded-full text-sm text-blue-600 dark:text-blue-400 mb-6">
               <Zap className="h-4 w-4" />
-              <span className="font-medium">Intelligent Analytics for Polymarket</span>
+              <span className="font-medium">Professional Trading Dashboard</span>
             </div>
             
             <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-blue-900 to-purple-900 dark:from-white dark:via-blue-200 dark:to-purple-200 bg-clip-text text-transparent">
-              Find Hidden Opportunities
+              Professional Analytics
               <br />
-              <span className="text-blue-600 dark:text-blue-400">Before Everyone Else</span>
+              <span className="text-blue-600 dark:text-blue-400">For Polymarket Traders</span>
             </h1>
             
             <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-              Advanced arbitrage detection and market intelligence for Polymarket traders. 
-              Monitor 100+ markets, detect price inefficiencies, and get instant alerts—all in real-time.
+              Advanced market intelligence platform with real-time analytics, volume tracking, and price monitoring. 
+              Make smarter trading decisions with comprehensive data on 100+ markets.
             </p>
             
             <div className="flex items-center justify-center gap-4">
@@ -139,10 +140,10 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              Powerful Features for Smart Trading
+              Professional-Grade Analytics Tools
             </h2>
             <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              Everything you need to stay ahead in prediction markets
+              Everything you need to make informed trading decisions
             </p>
           </div>
 
@@ -150,39 +151,39 @@ export default function LandingPage() {
             {/* Feature 1 */}
             <div className="group p-8 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-400 transition-all hover:shadow-xl">
               <div className="h-12 w-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <TrendingUp className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+                <BarChart3 className="h-6 w-6 text-blue-600 dark:text-blue-400" />
               </div>
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                Arbitrage Detection
+                Market Analytics
               </h3>
               <p className="text-gray-600 dark:text-gray-300">
-                Automatically identifies when YES + NO prices don't equal $1.00, revealing instant profit opportunities.
+                Comprehensive analytics dashboard with sentiment distribution, category performance, and liquidity scores across all markets.
               </p>
             </div>
 
             {/* Feature 2 */}
-            <div className="group p-8 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 hover:border-purple-500 dark:hover:border-purple-400 transition-all hover:shadow-xl">
-              <div className="h-12 w-12 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <Activity className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+            <div className="group p-8 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 hover:border-orange-500 dark:hover:border-orange-400 transition-all hover:shadow-xl">
+              <div className="h-12 w-12 bg-orange-100 dark:bg-orange-900/30 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <Activity className="h-6 w-6 text-orange-600 dark:text-orange-400" />
               </div>
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                Volume Spike Alerts
+                Volume Analysis
               </h3>
               <p className="text-gray-600 dark:text-gray-300">
-                Get notified when trading volume spikes 2.5x above category average, signaling market momentum.
+                Detect volume spikes 2.5x above category average. Track high-volume markets and identify unusual trading activity in real-time.
               </p>
             </div>
 
             {/* Feature 3 */}
             <div className="group p-8 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 hover:border-green-500 dark:hover:border-green-400 transition-all hover:shadow-xl">
               <div className="h-12 w-12 bg-green-100 dark:bg-green-900/30 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <Eye className="h-6 w-6 text-green-600 dark:text-green-400" />
+                <TrendingUp className="h-6 w-6 text-green-600 dark:text-green-400" />
               </div>
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                Price Movement Tracking
+                Price Tracking
               </h3>
               <p className="text-gray-600 dark:text-gray-300">
-                Monitor significant price changes (5%+) across all markets to catch trends before they peak.
+                Monitor price movements with sensitive 1% threshold detection. Track bullish and bearish trends with real-time directional analysis every 30 seconds.
               </p>
             </div>
 
@@ -294,10 +295,10 @@ export default function LandingPage() {
           <FadeInWhenVisible>
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-                See ArbitrageIQ in Action
+                See PolyPulse in Action
               </h2>
               <p className="text-xl text-gray-600 dark:text-gray-300">
-                Watch how traders are discovering opportunities in real-time
+                Watch how traders use professional analytics for better decisions
               </p>
             </div>
           </FadeInWhenVisible>
@@ -449,8 +450,8 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <Zap className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-              <span className="text-xl font-bold text-gray-900 dark:text-white">ArbitrageIQ</span>
+              <PolyPulseLogoHex size={24} animated={false} />
+              <span className="text-xl font-bold text-gray-900 dark:text-white">PolyPulse</span>
             </div>
             
             <div className="flex items-center gap-6 text-sm text-gray-600 dark:text-gray-400">
@@ -472,8 +473,8 @@ export default function LandingPage() {
           </div>
           
           <div className="mt-8 pt-8 border-t border-gray-200 dark:border-gray-800 text-center text-sm text-gray-600 dark:text-gray-400">
-            <p>© 2025 ArbitrageIQ. Built with ❤️ for Polymarket traders.</p>
-            <p className="mt-2">All data provided via official Polymarket APIs.</p>
+            <p>© 2025 PolyPulse. Built with ❤️ for Polymarket traders.</p>
+            <p className="mt-2">Professional analytics powered by official Polymarket APIs.</p>
           </div>
         </div>
       </footer>

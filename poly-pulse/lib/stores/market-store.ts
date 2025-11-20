@@ -103,21 +103,51 @@ export const useMarketStore = create<MarketState>((set, get) => ({
   },
 
   addArbitrageOpportunity: (opportunity) => {
-    set((state) => ({
-      arbitrageOpportunities: [opportunity, ...state.arbitrageOpportunities].slice(0, 50),
-    }));
+    set((state) => {
+      // Check if this opportunity already exists (deduplicate by marketId and recent time)
+      const exists = state.arbitrageOpportunities.some(
+        opp => opp.marketId === opportunity.marketId && 
+               (opportunity.detectedAt - opp.detectedAt) < 30000 // Within 30 seconds
+      );
+      
+      if (exists) return state;
+      
+      return {
+        arbitrageOpportunities: [opportunity, ...state.arbitrageOpportunities].slice(0, 50),
+      };
+    });
   },
 
   addVolumeSpike: (spike) => {
-    set((state) => ({
-      volumeSpikes: [spike, ...state.volumeSpikes].slice(0, 50),
-    }));
+    set((state) => {
+      // Check if this spike already exists (deduplicate by marketId and recent time)
+      const exists = state.volumeSpikes.some(
+        s => s.marketId === spike.marketId && 
+             (spike.detectedAt - s.detectedAt) < 30000 // Within 30 seconds
+      );
+      
+      if (exists) return state;
+      
+      return {
+        volumeSpikes: [spike, ...state.volumeSpikes].slice(0, 50),
+      };
+    });
   },
 
   addPriceMovement: (movement) => {
-    set((state) => ({
-      priceMovements: [movement, ...state.priceMovements].slice(0, 50),
-    }));
+    set((state) => {
+      // Check if this movement already exists (deduplicate by marketId and recent time)
+      const exists = state.priceMovements.some(
+        m => m.marketId === movement.marketId && 
+             (movement.detectedAt - m.detectedAt) < 30000 // Within 30 seconds
+      );
+      
+      if (exists) return state;
+      
+      return {
+        priceMovements: [movement, ...state.priceMovements].slice(0, 50),
+      };
+    });
   },
 
   clearOpportunities: () => {

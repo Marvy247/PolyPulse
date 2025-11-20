@@ -223,13 +223,15 @@ export function useArbitrageDetector(markets: PolymarketMarket[]) {
     });
 
     // Detect price movements (compare with previous state)
+    // Using 1% threshold instead of 5% since Polymarket prices are relatively stable
     if (previousMarkets.size > 0) {
       markets.forEach(market => {
         const prevMarket = previousMarkets.get(market.id);
         
         if (prevMarket && prevMarket.outcomePrices?.[0]) {
           const prevPrice = parseFloat(prevMarket.outcomePrices[0]);
-          const movement = MarketAnalyzer.detectPriceMovement(market, prevPrice, 0.05);
+          // Lower threshold to 1% (0.01) to catch more movements in stable markets
+          const movement = MarketAnalyzer.detectPriceMovement(market, prevPrice, 0.01);
           
           if (movement) {
             addPriceMovement(movement);
