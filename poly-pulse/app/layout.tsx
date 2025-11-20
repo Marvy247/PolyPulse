@@ -3,8 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { QueryProvider } from "@/lib/providers/query-provider";
 import { ThemeProvider } from "@/lib/providers/theme-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
-
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -16,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PolyPulse - Real-Time Polymarket Intelligence",
-  description: "Monitor markets, detect opportunities, and track price movements across Polymarket in real-time",
+  title: "ArbitrageIQ - Intelligent Polymarket Analytics",
+  description: "Advanced analytics and arbitrage detection for Polymarket. Monitor markets, detect opportunities, and track price movements in real-time with intelligent insights.",
 };
 
 export default function RootLayout({

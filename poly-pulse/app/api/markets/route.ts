@@ -27,12 +27,27 @@ export async function GET(request: Request) {
 
     console.log('Markets fetched successfully:', response.data?.length || 0);
     
+    // Transform the data - parse JSON strings into proper arrays
+    const transformedData = response.data.map((market: any) => {
+      try {
+        return {
+          ...market,
+          outcomes: typeof market.outcomes === 'string' ? JSON.parse(market.outcomes) : market.outcomes,
+          outcomePrices: typeof market.outcomePrices === 'string' ? JSON.parse(market.outcomePrices) : market.outcomePrices,
+          clobTokenIds: typeof market.clobTokenIds === 'string' ? JSON.parse(market.clobTokenIds) : market.clobTokenIds,
+        };
+      } catch (e) {
+        // If parsing fails, return original market
+        return market;
+      }
+    });
+    
     // Log sample market to debug data structure
-    if (response.data && response.data.length > 0) {
-      console.log('Sample market data:', JSON.stringify(response.data[0], null, 2));
+    if (transformedData && transformedData.length > 0) {
+      console.log('Sample transformed market:', JSON.stringify(transformedData[0], null, 2));
     }
     
-    return NextResponse.json(response.data);
+    return NextResponse.json(transformedData);
   } catch (error: any) {
     console.error('Error fetching markets:', {
       message: error.message,

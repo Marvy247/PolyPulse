@@ -2,8 +2,26 @@
 
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '@/lib/providers/theme-provider';
+import { useState, useEffect } from 'react';
 
 export function ThemeToggle() {
+  const [mounted, setMounted] = useState(false);
+  
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Return null during SSR to avoid hydration mismatch
+  if (!mounted) {
+    return (
+      <div className="p-2 w-9 h-9" /> // Placeholder to maintain layout
+    );
+  }
+
+  return <ThemeToggleClient />;
+}
+
+function ThemeToggleClient() {
   const { theme, toggleTheme } = useTheme();
 
   return (
